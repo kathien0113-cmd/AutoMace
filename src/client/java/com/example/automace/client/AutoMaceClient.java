@@ -13,7 +13,7 @@ import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
-import net.minecraft.world.inventory.ClickType;
+import net.minecraft.world.inventory.ContainerInput;
 import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
@@ -164,9 +164,9 @@ public class AutoMaceClient implements ClientModInitializer {
         if (slot != -1) {
             int containerId = client.player.inventoryMenu.containerId;
             int screenSlot = slot < 9 ? slot + 36 : slot;
-            client.gameMode.handleInventoryMouseClick(containerId, screenSlot, 0, ClickType.PICKUP, client.player);
-            client.gameMode.handleInventoryMouseClick(containerId, 6, 0, ClickType.PICKUP, client.player);
-            client.gameMode.handleInventoryMouseClick(containerId, screenSlot, 0, ClickType.PICKUP, client.player);
+            client.gameMode.handleContainerInput(containerId, screenSlot, 0, ContainerInput.PICKUP, client.player);
+            client.gameMode.handleContainerInput(containerId, 6, 0, ContainerInput.PICKUP, client.player);
+            client.gameMode.handleContainerInput(containerId, screenSlot, 0, ContainerInput.PICKUP, client.player);
         }
     }
 
@@ -177,9 +177,9 @@ public class AutoMaceClient implements ClientModInitializer {
             if (isChestplate(inv.getItem(i))) {
                 int containerId = client.player.inventoryMenu.containerId;
                 int screenSlot = i < 9 ? i + 36 : i;
-                client.gameMode.handleInventoryMouseClick(containerId, screenSlot, 0, ClickType.PICKUP, client.player);
-                client.gameMode.handleInventoryMouseClick(containerId, 6, 0, ClickType.PICKUP, client.player);
-                client.gameMode.handleInventoryMouseClick(containerId, screenSlot, 0, ClickType.PICKUP, client.player);
+                client.gameMode.handleContainerInput(containerId, screenSlot, 0, ContainerInput.PICKUP, client.player);
+                client.gameMode.handleContainerInput(containerId, 6, 0, ContainerInput.PICKUP, client.player);
+                client.gameMode.handleContainerInput(containerId, screenSlot, 0, ContainerInput.PICKUP, client.player);
                 break;
             }
         }
