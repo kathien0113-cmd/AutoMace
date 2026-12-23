@@ -3,13 +3,13 @@ package com.example.automace.client;
 import com.mojang.blaze3d.platform.InputConstants;
 import net.fabricmc.api.ClientModInitializer;
 import net.fabricmc.fabric.api.client.event.lifecycle.v1.ClientTickEvents;
-import net.fabricmc.fabric.api.client.keybinding.v1.KeyBindingHelper;
+import net.fabricmc.fabric.api.client.keymapping.v1.KeyMappingHelper;
 import net.minecraft.client.KeyMapping;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.player.LocalPlayer;
 import net.minecraft.core.component.DataComponents;
 import net.minecraft.network.chat.Component;
-import net.minecraft.resources.ResourceLocation;
+import net.minecraft.resources.Identifier;
 import net.minecraft.world.InteractionHand;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.player.Inventory;
@@ -18,7 +18,6 @@ import net.minecraft.world.item.Item;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.item.Items;
 import net.minecraft.world.item.equipment.Equippable;
-import org.lwjgl.glfw.GLFW;
 
 public class AutoMaceClient implements ClientModInitializer {
 
@@ -29,15 +28,15 @@ public class AutoMaceClient implements ClientModInitializer {
 
     @Override
     public void onInitializeClient() {
-        // ลงทะเบียนหมวดหมู่และปุ่มเปิด/ปิดเริ่มต้นเป็นปุ่ม " (GLFW_KEY_APOSTROPHE) สำหรับ MC 26.3
+        // ลงทะเบียนหมวดหมู่และปุ่มเปิด/ปิดเริ่มต้นเป็นปุ่ม " (KEY_APOSTROPHE) สำหรับ MC 26.3
         KeyMapping.Category category = KeyMapping.Category.register(
-                ResourceLocation.fromNamespaceAndPath("automace", "general")
+                Identifier.fromNamespaceAndPath("automace", "general")
         );
 
-        toggleKey = KeyBindingHelper.registerKeyBinding(new KeyMapping(
+        toggleKey = KeyMappingHelper.registerKeyMapping(new KeyMapping(
                 "key.automace.toggle",
-                InputConstants.Type.KEYSYM,
-                GLFW.GLFW_KEY_APOSTROPHE,
+                InputConstants.Type.KEYBOARD,
+                InputConstants.KEY_APOSTROPHE,
                 category
         ));
 
@@ -50,9 +49,9 @@ public class AutoMaceClient implements ClientModInitializer {
                     if (hasRequiredItems(client.player)) {
                         isEnabled = true;
                         comboStep = 1;
-                        client.player.displayClientMessage(Component.literal("§a[AutoMace] เปิดใช้งาน"), true);
+                        client.player.sendOverlayMessage(Component.literal("§a[AutoMace] เปิดใช้งาน"));
                     } else {
-                        client.player.displayClientMessage(Component.literal("§c[AutoMace] ของไม่ครบ (ต้องมี Mace, Elytra, เกราะอก, พลุ)"), true);
+                        client.player.sendOverlayMessage(Component.literal("§c[AutoMace] ของไม่ครบ (ต้องมี Mace, Elytra, เกราะอก, พลุ)"));
                     }
                 } else {
                     disableMod(client.player, "§e[AutoMace] ปิดใช้งาน");
@@ -76,7 +75,7 @@ public class AutoMaceClient implements ClientModInitializer {
         isEnabled = false;
         comboStep = 0;
         tickDelay = 0;
-        player.displayClientMessage(Component.literal(message), true);
+        player.sendOverlayMessage(Component.literal(message));
     }
 
     // เช็กไอเทม 4 อย่าง: Mace, Elytra, Chestplate, Firework
